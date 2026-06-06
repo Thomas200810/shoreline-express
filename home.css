@@ -1,0 +1,177 @@
+/* =========================
+   GLOBAL
+========================= */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+html,
+body{
+    width:100%;
+    overflow-x:hidden;
+}
+/* TOP BAR */
+.top-bar{
+    background:#041126;
+    height:42px;
+    margin-left:360px; /* pushes bar after logo */
+    display:flex;
+    align-items:center;
+}
+
+.top-content{
+    display:flex;
+    gap:35px;
+    color:#fff;
+    font-size:14px;
+    padding-left:60px;
+}
+
+/* NAVBAR */
+.navbar{
+    height:80px;
+    background:#f5f5f5;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    position:relative;
+    overflow:hidden;
+}
+
+/* LOGO SECTION */
+.logo-section{
+    position:absolute;
+    left:0;
+    top:-42px; /* cover top bar */
+    width:360px;
+    height:122px; /* 42 + 80 */
+    background:#fff;
+    z-index:10;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.logo-section img{
+    width:240px;
+    height:auto;
+}
+
+/* LARGE WHITE SLANT */
+.logo-section::before{
+    content:"";
+    position:absolute;
+    top:0;
+    right:-90px;
+    width:140px;
+    height:100%;
+    background:#fff;
+    transform:skewX(-20deg);
+}
+
+/* GOLD LINE */
+.logo-section::after{
+    content:"";
+    position:absolute;
+    top:0;
+    right:-42px;
+    width:5px;
+    height:100%;
+    background:#b78d43;
+    transform:skewX(-20deg);
+}
+
+/* MENU */
+.nav-menu{
+    margin-left:420px;
+    list-style:none;
+    display:flex;
+    gap:45px;
+}
+
+.nav-menu a{
+    text-decoration:none;
+    color:#666;
+    font-size:18px;
+}
+
+.nav-menu a.active{
+    color:#b78d43;
+}
+
+/* CONTACT BUTTON */
+.contact-btn{
+    margin-right:70px;
+    background:#b78d43;
+    color:#fff;
+    padding:16px 40px;
+    text-decoration:none;
+    font-weight:600;
+}
+/* =========================
+   RESPONSIVE
+========================= */
+@media(max-width:992px){
+
+    .top-content{
+        padding-left:20px;
+        justify-content:center;
+        gap:20px;
+        font-size:12px;
+    }
+
+    .logo-section{
+        width:260px;
+        min-width:260px;
+    }
+
+    .logo-section img{
+        max-width:180px;
+    }
+
+    .nav-menu{
+        gap:25px;
+        margin-right:20px;
+    }
+
+    .contact-btn{
+        margin-right:20px;
+        padding:12px 20px;
+    }
+}
+
+@media(max-width:768px){
+
+    .top-bar{
+        display:none;
+    }
+
+    .navbar{
+        flex-direction:column;
+        height:auto;
+        padding:20px;
+    }
+
+    .logo-section{
+        width:100%;
+        min-width:100%;
+    }
+
+    .logo-section::before,
+    .logo-section::after{
+        display:none;
+    }
+
+    .nav-menu{
+        margin:20px 0;
+        flex-wrap:wrap;
+        justify-content:center;
+    }
+
+    .contact-btn{
+        margin:0;
+    }
+}
